@@ -1,0 +1,508 @@
+{
+  "source_base": "7ae0116934636f0c3d16df247d1fa531435c0841",
+  "source_manifest": [
+    {
+      "path": "app/Http/Controllers/Api/V1/Auth/WebxrHandoffController.php",
+      "base_blob": "db4fca5b76696f0513f8ef77b702d41a2d4e100c",
+      "base_sha256": "3f9b0ed7af0a82d1e05ab4cf22009b6fcc9b879141ef41bc2fe7b811de869b4f",
+      "current_sha256": "66109bf338b36aaaa91125a5f6dc2a05b56432747ef255cd0c0646ba5e440c41",
+      "current_blob": "b76db7a74bc405743e1e33bc681abc19392509ae"
+    },
+    {
+      "path": "app/Services/AuthService.php",
+      "base_blob": "809d9525ff9ce58ce2f788563d612ad0a0c6e4c4",
+      "base_sha256": "86d638f9b5d4e6633ae75529d1515e2ccd23415e53141921c3ef87414de7991d",
+      "current_sha256": "9f31204a6d6a787558a910af15123f0671b23f0c8a86722b2da86eca806c0674",
+      "current_blob": "b45acc19863d67749ae586319bf2e590ec985077"
+    },
+    {
+      "path": "routes/api.php",
+      "base_blob": "4a83a1285978367cc5a0de31a844ca484c1ca04e",
+      "base_sha256": "8ae442b64d47682e1b665e5e7fe4c988640dc741b28cdf782e74f00ad7f3d20a",
+      "current_sha256": "d2424266ad19b12f64f40df9809f1b4248268f969c76c1033e86fbd056eb72a3",
+      "current_blob": "b6d4b1ed7c6161a84589f864fbcfa152b54b2bbd"
+    },
+    {
+      "path": "tests/Feature/Security/PhvrBeImp007fIssuerAndLogoutTest.php",
+      "base_blob": null,
+      "base_sha256": null,
+      "current_sha256": "788860271c09b0a9ace4aee6ceb79259eb4a4beb66ecbfad70cfd035f969d6f9",
+      "current_blob": "9d0bf7e8a82cb3bc898f7a615502fd97b46a7c62"
+    },
+    {
+      "path": "tests/Feature/Security/PhvrBeImp006fSecureAuthTest.php",
+      "base_blob": "210bd4f8bedde772c9167cb174f5fa472ff3fdbf",
+      "base_sha256": "39889c5413b5adcd154798a8db65ca8f44441c0792fecd148c71765aa6f426f0",
+      "current_blob": "4b88e79e3fbccf5f773ea04f3ca7d2eebf237f35",
+      "current_sha256": "83fe16847337469e17ec0d065fed1f3f7257ae97d599b27e6fdb0fd645983dcd",
+      "authorization": "PM exact one-method amendment in007F only"
+    }
+  ],
+  "runs": {
+    "baseline-full": {
+      "receipt": {
+        "label": "baseline-full",
+        "command": [
+          "C:/xampp/php/php.exe",
+          "-n",
+          "-d",
+          "extension_dir=C:/xampp/php/ext",
+          "-d",
+          "extension=mbstring",
+          "-d",
+          "extension=openssl",
+          "-d",
+          "extension=pdo_sqlite",
+          "-d",
+          "extension=sqlite3",
+          "-d",
+          "extension=fileinfo",
+          "-d",
+          "allow_url_fopen=0",
+          "-d",
+          "disable_functions=fsockopen,pfsockopen,stream_socket_client,mail,exec,shell_exec,system,passthru,proc_open,popen",
+          "E:\\Flutter\\pharmvrpro\\.worktrees\\phvr-be-imp-007f-issuers\\docs\\security\\PHVR-BE-IMP-007F\\offline-run.php",
+          "--colors=never",
+          "--log-junit",
+          "E:/Flutter/pharmvrpro/.artifacts/PHVR-BE-IMP-007F/baseline-full-junit.xml"
+        ],
+        "cwd": "E:\\Flutter\\pharmvrpro\\.worktrees\\phvr-be-imp-007f-issuers",
+        "started_utc": "2026-10-26T14:23:32.954631+00:00",
+        "finished_utc": "2026-10-26T14:24:02.643307+00:00",
+        "exit_code": 0,
+        "php_exit_code": 0,
+        "environment_policy": "OS temp/system paths plus explicit synthetic test values only; no inherited DB or credentials",
+        "dependency_policy": "existing Q vendor junction read-only; runtime project autoload rebound and asserted",
+        "source_sha256_before": {
+          "app/Services/AuthService.php": "86d638f9b5d4e6633ae75529d1515e2ccd23415e53141921c3ef87414de7991d",
+          "app/Http/Controllers/Api/V1/Auth/WebxrHandoffController.php": "3f9b0ed7af0a82d1e05ab4cf22009b6fcc9b879141ef41bc2fe7b811de869b4f",
+          "routes/api.php": "8ae442b64d47682e1b665e5e7fe4c988640dc741b28cdf782e74f00ad7f3d20a",
+          "app/Http/Middleware/EnsureActiveApiAccount.php": "5cb3204e3a27003e10999b05055caaf7d000299bcc6736fd04c68d6412a73c11",
+          "tests/Feature/Security/PhvrBeImp006fSecureAuthTest.php": "39889c5413b5adcd154798a8db65ca8f44441c0792fecd148c71765aa6f426f0"
+        },
+        "source_sha256_after": {
+          "app/Services/AuthService.php": "86d638f9b5d4e6633ae75529d1515e2ccd23415e53141921c3ef87414de7991d",
+          "app/Http/Controllers/Api/V1/Auth/WebxrHandoffController.php": "3f9b0ed7af0a82d1e05ab4cf22009b6fcc9b879141ef41bc2fe7b811de869b4f",
+          "routes/api.php": "8ae442b64d47682e1b665e5e7fe4c988640dc741b28cdf782e74f00ad7f3d20a",
+          "app/Http/Middleware/EnsureActiveApiAccount.php": "5cb3204e3a27003e10999b05055caaf7d000299bcc6736fd04c68d6412a73c11",
+          "tests/Feature/Security/PhvrBeImp006fSecureAuthTest.php": "39889c5413b5adcd154798a8db65ca8f44441c0792fecd148c71765aa6f426f0"
+        },
+        "source_stable": true
+      },
+      "junit": {
+        "name": "E:\\Flutter\\pharmvrpro\\.worktrees\\phvr-be-imp-007f-issuers\\phpunit.xml",
+        "tests": "411",
+        "assertions": "3881",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "time": "27.127635"
+      },
+      "log_sha256": "f13a77c84870304377addd166307e8fc839ae2ad451310793c32fee174fb649f"
+    },
+    "regression-red": {
+      "receipt": {
+        "label": "regression-red",
+        "command": [
+          "C:/xampp/php/php.exe",
+          "-n",
+          "-d",
+          "extension_dir=C:/xampp/php/ext",
+          "-d",
+          "extension=mbstring",
+          "-d",
+          "extension=openssl",
+          "-d",
+          "extension=pdo_sqlite",
+          "-d",
+          "extension=sqlite3",
+          "-d",
+          "extension=fileinfo",
+          "-d",
+          "allow_url_fopen=0",
+          "-d",
+          "disable_functions=fsockopen,pfsockopen,stream_socket_client,mail,exec,shell_exec,system,passthru,proc_open,popen",
+          "E:\\Flutter\\pharmvrpro\\.worktrees\\phvr-be-imp-007f-issuers\\docs\\security\\PHVR-BE-IMP-007F\\offline-run.php",
+          "--colors=never",
+          "--log-junit",
+          "E:/Flutter/pharmvrpro/.artifacts/PHVR-BE-IMP-007F/regression-red-junit.xml",
+          "tests/Feature/Security/PhvrBeImp007fIssuerAndLogoutTest.php"
+        ],
+        "cwd": "E:\\Flutter\\pharmvrpro\\.worktrees\\phvr-be-imp-007f-issuers",
+        "started_utc": "2026-10-26T14:26:11.922681+00:00",
+        "finished_utc": "2026-10-26T14:26:15.034939+00:00",
+        "exit_code": 1,
+        "php_exit_code": 1,
+        "environment_policy": "OS temp/system paths plus explicit synthetic test values only; no inherited DB or credentials",
+        "dependency_policy": "existing Q vendor junction read-only; runtime project autoload rebound and asserted",
+        "source_sha256_before": {
+          "app/Services/AuthService.php": "86d638f9b5d4e6633ae75529d1515e2ccd23415e53141921c3ef87414de7991d",
+          "app/Http/Controllers/Api/V1/Auth/WebxrHandoffController.php": "3f9b0ed7af0a82d1e05ab4cf22009b6fcc9b879141ef41bc2fe7b811de869b4f",
+          "routes/api.php": "8ae442b64d47682e1b665e5e7fe4c988640dc741b28cdf782e74f00ad7f3d20a",
+          "app/Http/Middleware/EnsureActiveApiAccount.php": "5cb3204e3a27003e10999b05055caaf7d000299bcc6736fd04c68d6412a73c11",
+          "tests/Feature/Security/PhvrBeImp006fSecureAuthTest.php": "39889c5413b5adcd154798a8db65ca8f44441c0792fecd148c71765aa6f426f0",
+          "tests/Feature/Security/PhvrBeImp007fIssuerAndLogoutTest.php": "94cdbc438f99d721e913943d0306df866501b52f04456a206259071e5643815a"
+        },
+        "source_sha256_after": {
+          "app/Services/AuthService.php": "86d638f9b5d4e6633ae75529d1515e2ccd23415e53141921c3ef87414de7991d",
+          "app/Http/Controllers/Api/V1/Auth/WebxrHandoffController.php": "3f9b0ed7af0a82d1e05ab4cf22009b6fcc9b879141ef41bc2fe7b811de869b4f",
+          "routes/api.php": "8ae442b64d47682e1b665e5e7fe4c988640dc741b28cdf782e74f00ad7f3d20a",
+          "app/Http/Middleware/EnsureActiveApiAccount.php": "5cb3204e3a27003e10999b05055caaf7d000299bcc6736fd04c68d6412a73c11",
+          "tests/Feature/Security/PhvrBeImp006fSecureAuthTest.php": "39889c5413b5adcd154798a8db65ca8f44441c0792fecd148c71765aa6f426f0",
+          "tests/Feature/Security/PhvrBeImp007fIssuerAndLogoutTest.php": "94cdbc438f99d721e913943d0306df866501b52f04456a206259071e5643815a"
+        },
+        "source_stable": true
+      },
+      "junit": {
+        "name": "Tests\\Feature\\Security\\PhvrBeImp007fIssuerAndLogoutTest",
+        "file": "E:\\Flutter\\pharmvrpro\\.worktrees\\phvr-be-imp-007f-issuers\\tests\\Feature\\Security\\PhvrBeImp007fIssuerAndLogoutTest.php",
+        "tests": "25",
+        "assertions": "89",
+        "errors": "0",
+        "failures": "20",
+        "skipped": "0",
+        "time": "2.571566"
+      },
+      "log_sha256": "54e1b851511de5b2268bcfc3da316dd533bbdc1b480ee775a0cc1ba13e1fbfb0"
+    },
+    "regression-red-transport-fixed": {
+      "receipt": {
+        "label": "regression-red-transport-fixed",
+        "command": [
+          "C:/xampp/php/php.exe",
+          "-n",
+          "-d",
+          "extension_dir=C:/xampp/php/ext",
+          "-d",
+          "extension=mbstring",
+          "-d",
+          "extension=openssl",
+          "-d",
+          "extension=pdo_sqlite",
+          "-d",
+          "extension=sqlite3",
+          "-d",
+          "extension=fileinfo",
+          "-d",
+          "allow_url_fopen=0",
+          "-d",
+          "disable_functions=fsockopen,pfsockopen,stream_socket_client,mail,exec,shell_exec,system,passthru,proc_open,popen",
+          "E:\\Flutter\\pharmvrpro\\.worktrees\\phvr-be-imp-007f-issuers\\docs\\security\\PHVR-BE-IMP-007F\\offline-run.php",
+          "--colors=never",
+          "--log-junit",
+          "E:/Flutter/pharmvrpro/.artifacts/PHVR-BE-IMP-007F/regression-red-transport-fixed-junit.xml",
+          "tests/Feature/Security/PhvrBeImp007fIssuerAndLogoutTest.php"
+        ],
+        "cwd": "E:\\Flutter\\pharmvrpro\\.worktrees\\phvr-be-imp-007f-issuers",
+        "started_utc": "2026-10-26T14:27:35.425117+00:00",
+        "finished_utc": "2026-10-26T14:27:39.261416+00:00",
+        "exit_code": 1,
+        "php_exit_code": 1,
+        "environment_policy": "OS temp/system paths plus explicit synthetic test values only; no inherited DB or credentials",
+        "dependency_policy": "existing Q vendor junction read-only; runtime project autoload rebound and asserted",
+        "source_sha256_before": {
+          "app/Services/AuthService.php": "86d638f9b5d4e6633ae75529d1515e2ccd23415e53141921c3ef87414de7991d",
+          "app/Http/Controllers/Api/V1/Auth/WebxrHandoffController.php": "3f9b0ed7af0a82d1e05ab4cf22009b6fcc9b879141ef41bc2fe7b811de869b4f",
+          "routes/api.php": "8ae442b64d47682e1b665e5e7fe4c988640dc741b28cdf782e74f00ad7f3d20a",
+          "app/Http/Middleware/EnsureActiveApiAccount.php": "5cb3204e3a27003e10999b05055caaf7d000299bcc6736fd04c68d6412a73c11",
+          "tests/Feature/Security/PhvrBeImp006fSecureAuthTest.php": "39889c5413b5adcd154798a8db65ca8f44441c0792fecd148c71765aa6f426f0",
+          "tests/Feature/Security/PhvrBeImp007fIssuerAndLogoutTest.php": "788860271c09b0a9ace4aee6ceb79259eb4a4beb66ecbfad70cfd035f969d6f9"
+        },
+        "source_sha256_after": {
+          "app/Services/AuthService.php": "86d638f9b5d4e6633ae75529d1515e2ccd23415e53141921c3ef87414de7991d",
+          "app/Http/Controllers/Api/V1/Auth/WebxrHandoffController.php": "3f9b0ed7af0a82d1e05ab4cf22009b6fcc9b879141ef41bc2fe7b811de869b4f",
+          "routes/api.php": "8ae442b64d47682e1b665e5e7fe4c988640dc741b28cdf782e74f00ad7f3d20a",
+          "app/Http/Middleware/EnsureActiveApiAccount.php": "5cb3204e3a27003e10999b05055caaf7d000299bcc6736fd04c68d6412a73c11",
+          "tests/Feature/Security/PhvrBeImp006fSecureAuthTest.php": "39889c5413b5adcd154798a8db65ca8f44441c0792fecd148c71765aa6f426f0",
+          "tests/Feature/Security/PhvrBeImp007fIssuerAndLogoutTest.php": "788860271c09b0a9ace4aee6ceb79259eb4a4beb66ecbfad70cfd035f969d6f9"
+        },
+        "source_stable": true
+      },
+      "junit": {
+        "name": "Tests\\Feature\\Security\\PhvrBeImp007fIssuerAndLogoutTest",
+        "file": "E:\\Flutter\\pharmvrpro\\.worktrees\\phvr-be-imp-007f-issuers\\tests\\Feature\\Security\\PhvrBeImp007fIssuerAndLogoutTest.php",
+        "tests": "26",
+        "assertions": "105",
+        "errors": "0",
+        "failures": "17",
+        "skipped": "0",
+        "time": "3.299155"
+      },
+      "log_sha256": "83b3c91b924089ead1b150002f1f4e0503ad5de5a7f7655f082de25cfb6499bb"
+    },
+    "focused-green": {
+      "receipt": {
+        "label": "focused-green",
+        "command": [
+          "C:/xampp/php/php.exe",
+          "-n",
+          "-d",
+          "extension_dir=C:/xampp/php/ext",
+          "-d",
+          "extension=mbstring",
+          "-d",
+          "extension=openssl",
+          "-d",
+          "extension=pdo_sqlite",
+          "-d",
+          "extension=sqlite3",
+          "-d",
+          "extension=fileinfo",
+          "-d",
+          "allow_url_fopen=0",
+          "-d",
+          "disable_functions=fsockopen,pfsockopen,stream_socket_client,mail,exec,shell_exec,system,passthru,proc_open,popen",
+          "E:\\Flutter\\pharmvrpro\\.worktrees\\phvr-be-imp-007f-issuers\\docs\\security\\PHVR-BE-IMP-007F\\offline-run.php",
+          "--colors=never",
+          "--log-junit",
+          "E:/Flutter/pharmvrpro/.artifacts/PHVR-BE-IMP-007F/focused-green-junit.xml",
+          "tests/Feature/Security/PhvrBeImp007fIssuerAndLogoutTest.php"
+        ],
+        "cwd": "E:\\Flutter\\pharmvrpro\\.worktrees\\phvr-be-imp-007f-issuers",
+        "started_utc": "2026-10-26T14:28:43.844966+00:00",
+        "finished_utc": "2026-10-26T14:28:45.901636+00:00",
+        "exit_code": 0,
+        "php_exit_code": 0,
+        "environment_policy": "OS temp/system paths plus explicit synthetic test values only; no inherited DB or credentials",
+        "dependency_policy": "existing Q vendor junction read-only; runtime project autoload rebound and asserted",
+        "source_sha256_before": {
+          "app/Services/AuthService.php": "9f31204a6d6a787558a910af15123f0671b23f0c8a86722b2da86eca806c0674",
+          "app/Http/Controllers/Api/V1/Auth/WebxrHandoffController.php": "66109bf338b36aaaa91125a5f6dc2a05b56432747ef255cd0c0646ba5e440c41",
+          "routes/api.php": "d2424266ad19b12f64f40df9809f1b4248268f969c76c1033e86fbd056eb72a3",
+          "app/Http/Middleware/EnsureActiveApiAccount.php": "5cb3204e3a27003e10999b05055caaf7d000299bcc6736fd04c68d6412a73c11",
+          "tests/Feature/Security/PhvrBeImp006fSecureAuthTest.php": "39889c5413b5adcd154798a8db65ca8f44441c0792fecd148c71765aa6f426f0",
+          "tests/Feature/Security/PhvrBeImp007fIssuerAndLogoutTest.php": "788860271c09b0a9ace4aee6ceb79259eb4a4beb66ecbfad70cfd035f969d6f9"
+        },
+        "source_sha256_after": {
+          "app/Services/AuthService.php": "9f31204a6d6a787558a910af15123f0671b23f0c8a86722b2da86eca806c0674",
+          "app/Http/Controllers/Api/V1/Auth/WebxrHandoffController.php": "66109bf338b36aaaa91125a5f6dc2a05b56432747ef255cd0c0646ba5e440c41",
+          "routes/api.php": "d2424266ad19b12f64f40df9809f1b4248268f969c76c1033e86fbd056eb72a3",
+          "app/Http/Middleware/EnsureActiveApiAccount.php": "5cb3204e3a27003e10999b05055caaf7d000299bcc6736fd04c68d6412a73c11",
+          "tests/Feature/Security/PhvrBeImp006fSecureAuthTest.php": "39889c5413b5adcd154798a8db65ca8f44441c0792fecd148c71765aa6f426f0",
+          "tests/Feature/Security/PhvrBeImp007fIssuerAndLogoutTest.php": "788860271c09b0a9ace4aee6ceb79259eb4a4beb66ecbfad70cfd035f969d6f9"
+        },
+        "source_stable": true
+      },
+      "junit": {
+        "name": "Tests\\Feature\\Security\\PhvrBeImp007fIssuerAndLogoutTest",
+        "file": "E:\\Flutter\\pharmvrpro\\.worktrees\\phvr-be-imp-007f-issuers\\tests\\Feature\\Security\\PhvrBeImp007fIssuerAndLogoutTest.php",
+        "tests": "26",
+        "assertions": "287",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "time": "1.506572"
+      },
+      "log_sha256": "64c2d33a4119f5b30a1b648aa1ca1268b9ff0e8b391a3a734d45e944b4e0b0ba"
+    },
+    "final-full": {
+      "receipt": {
+        "label": "final-full",
+        "command": [
+          "C:/xampp/php/php.exe",
+          "-n",
+          "-d",
+          "extension_dir=C:/xampp/php/ext",
+          "-d",
+          "extension=mbstring",
+          "-d",
+          "extension=openssl",
+          "-d",
+          "extension=pdo_sqlite",
+          "-d",
+          "extension=sqlite3",
+          "-d",
+          "extension=fileinfo",
+          "-d",
+          "allow_url_fopen=0",
+          "-d",
+          "disable_functions=fsockopen,pfsockopen,stream_socket_client,mail,exec,shell_exec,system,passthru,proc_open,popen",
+          "E:\\Flutter\\pharmvrpro\\.worktrees\\phvr-be-imp-007f-issuers\\docs\\security\\PHVR-BE-IMP-007F\\offline-run.php",
+          "--colors=never",
+          "--log-junit",
+          "E:/Flutter/pharmvrpro/.artifacts/PHVR-BE-IMP-007F/final-full-junit.xml"
+        ],
+        "cwd": "E:\\Flutter\\pharmvrpro\\.worktrees\\phvr-be-imp-007f-issuers",
+        "started_utc": "2026-10-26T14:30:08.030454+00:00",
+        "finished_utc": "2026-10-26T14:30:26.081918+00:00",
+        "exit_code": 1,
+        "php_exit_code": 1,
+        "environment_policy": "OS temp/system paths plus explicit synthetic test values only; no inherited DB or credentials",
+        "dependency_policy": "existing Q vendor junction read-only; runtime project autoload rebound and asserted",
+        "source_sha256_before": {
+          "app/Services/AuthService.php": "9f31204a6d6a787558a910af15123f0671b23f0c8a86722b2da86eca806c0674",
+          "app/Http/Controllers/Api/V1/Auth/WebxrHandoffController.php": "66109bf338b36aaaa91125a5f6dc2a05b56432747ef255cd0c0646ba5e440c41",
+          "routes/api.php": "d2424266ad19b12f64f40df9809f1b4248268f969c76c1033e86fbd056eb72a3",
+          "app/Http/Middleware/EnsureActiveApiAccount.php": "5cb3204e3a27003e10999b05055caaf7d000299bcc6736fd04c68d6412a73c11",
+          "tests/Feature/Security/PhvrBeImp006fSecureAuthTest.php": "39889c5413b5adcd154798a8db65ca8f44441c0792fecd148c71765aa6f426f0",
+          "tests/Feature/Security/PhvrBeImp007fIssuerAndLogoutTest.php": "788860271c09b0a9ace4aee6ceb79259eb4a4beb66ecbfad70cfd035f969d6f9"
+        },
+        "source_sha256_after": {
+          "app/Services/AuthService.php": "9f31204a6d6a787558a910af15123f0671b23f0c8a86722b2da86eca806c0674",
+          "app/Http/Controllers/Api/V1/Auth/WebxrHandoffController.php": "66109bf338b36aaaa91125a5f6dc2a05b56432747ef255cd0c0646ba5e440c41",
+          "routes/api.php": "d2424266ad19b12f64f40df9809f1b4248268f969c76c1033e86fbd056eb72a3",
+          "app/Http/Middleware/EnsureActiveApiAccount.php": "5cb3204e3a27003e10999b05055caaf7d000299bcc6736fd04c68d6412a73c11",
+          "tests/Feature/Security/PhvrBeImp006fSecureAuthTest.php": "39889c5413b5adcd154798a8db65ca8f44441c0792fecd148c71765aa6f426f0",
+          "tests/Feature/Security/PhvrBeImp007fIssuerAndLogoutTest.php": "788860271c09b0a9ace4aee6ceb79259eb4a4beb66ecbfad70cfd035f969d6f9"
+        },
+        "source_stable": true
+      },
+      "junit": {
+        "name": "E:\\Flutter\\pharmvrpro\\.worktrees\\phvr-be-imp-007f-issuers\\phpunit.xml",
+        "tests": "437",
+        "assertions": "4008",
+        "errors": "0",
+        "failures": "5",
+        "skipped": "0",
+        "time": "17.253456"
+      },
+      "log_sha256": "43a45fb2039d3abeccf942db5fb06bb3552431abfc97746279b93d3740290c41"
+    },
+    "amended-security": {
+      "receipt": {
+        "label": "amended-security",
+        "command": [
+          "C:/xampp/php/php.exe",
+          "-n",
+          "-d",
+          "extension_dir=C:/xampp/php/ext",
+          "-d",
+          "extension=mbstring",
+          "-d",
+          "extension=openssl",
+          "-d",
+          "extension=pdo_sqlite",
+          "-d",
+          "extension=sqlite3",
+          "-d",
+          "extension=fileinfo",
+          "-d",
+          "allow_url_fopen=0",
+          "-d",
+          "disable_functions=fsockopen,pfsockopen,stream_socket_client,mail,exec,shell_exec,system,passthru,proc_open,popen",
+          "E:\\Flutter\\pharmvrpro\\.worktrees\\phvr-be-imp-007f-issuers\\docs\\security\\PHVR-BE-IMP-007F\\offline-run.php",
+          "--colors=never",
+          "--log-junit",
+          "E:/Flutter/pharmvrpro/.artifacts/PHVR-BE-IMP-007F/amended-security-junit.xml",
+          "tests/Feature/Security"
+        ],
+        "cwd": "E:\\Flutter\\pharmvrpro\\.worktrees\\phvr-be-imp-007f-issuers",
+        "started_utc": "2026-10-26T14:55:47.339476+00:00",
+        "finished_utc": "2026-10-26T14:55:50.913961+00:00",
+        "exit_code": 0,
+        "php_exit_code": 0,
+        "environment_policy": "OS temp/system paths plus explicit synthetic test values only; no inherited DB or credentials",
+        "dependency_policy": "existing Q vendor junction read-only; runtime project autoload rebound and asserted",
+        "source_sha256_before": {
+          "app/Services/AuthService.php": "9f31204a6d6a787558a910af15123f0671b23f0c8a86722b2da86eca806c0674",
+          "app/Http/Controllers/Api/V1/Auth/WebxrHandoffController.php": "66109bf338b36aaaa91125a5f6dc2a05b56432747ef255cd0c0646ba5e440c41",
+          "routes/api.php": "d2424266ad19b12f64f40df9809f1b4248268f969c76c1033e86fbd056eb72a3",
+          "app/Http/Middleware/EnsureActiveApiAccount.php": "5cb3204e3a27003e10999b05055caaf7d000299bcc6736fd04c68d6412a73c11",
+          "tests/Feature/Security/PhvrBeImp006fSecureAuthTest.php": "83fe16847337469e17ec0d065fed1f3f7257ae97d599b27e6fdb0fd645983dcd",
+          "tests/Feature/Security/PhvrBeImp007fIssuerAndLogoutTest.php": "788860271c09b0a9ace4aee6ceb79259eb4a4beb66ecbfad70cfd035f969d6f9"
+        },
+        "source_sha256_after": {
+          "app/Services/AuthService.php": "9f31204a6d6a787558a910af15123f0671b23f0c8a86722b2da86eca806c0674",
+          "app/Http/Controllers/Api/V1/Auth/WebxrHandoffController.php": "66109bf338b36aaaa91125a5f6dc2a05b56432747ef255cd0c0646ba5e440c41",
+          "routes/api.php": "d2424266ad19b12f64f40df9809f1b4248268f969c76c1033e86fbd056eb72a3",
+          "app/Http/Middleware/EnsureActiveApiAccount.php": "5cb3204e3a27003e10999b05055caaf7d000299bcc6736fd04c68d6412a73c11",
+          "tests/Feature/Security/PhvrBeImp006fSecureAuthTest.php": "83fe16847337469e17ec0d065fed1f3f7257ae97d599b27e6fdb0fd645983dcd",
+          "tests/Feature/Security/PhvrBeImp007fIssuerAndLogoutTest.php": "788860271c09b0a9ace4aee6ceb79259eb4a4beb66ecbfad70cfd035f969d6f9"
+        },
+        "source_stable": true
+      },
+      "junit": {
+        "name": "CLI Arguments",
+        "tests": "49",
+        "assertions": "775",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "time": "2.917305"
+      },
+      "log_sha256": "986f8e28199ee400d8354e8e9531cb996d359a4d7290f04493a8ac3591032b73"
+    },
+    "amended-full": {
+      "receipt": {
+        "label": "amended-full",
+        "command": [
+          "C:/xampp/php/php.exe",
+          "-n",
+          "-d",
+          "extension_dir=C:/xampp/php/ext",
+          "-d",
+          "extension=mbstring",
+          "-d",
+          "extension=openssl",
+          "-d",
+          "extension=pdo_sqlite",
+          "-d",
+          "extension=sqlite3",
+          "-d",
+          "extension=fileinfo",
+          "-d",
+          "allow_url_fopen=0",
+          "-d",
+          "disable_functions=fsockopen,pfsockopen,stream_socket_client,mail,exec,shell_exec,system,passthru,proc_open,popen",
+          "E:\\Flutter\\pharmvrpro\\.worktrees\\phvr-be-imp-007f-issuers\\docs\\security\\PHVR-BE-IMP-007F\\offline-run.php",
+          "--colors=never",
+          "--log-junit",
+          "E:/Flutter/pharmvrpro/.artifacts/PHVR-BE-IMP-007F/amended-full-junit.xml"
+        ],
+        "cwd": "E:\\Flutter\\pharmvrpro\\.worktrees\\phvr-be-imp-007f-issuers",
+        "started_utc": "2026-10-26T14:57:17.453296+00:00",
+        "finished_utc": "2026-10-26T14:57:53.490762+00:00",
+        "exit_code": 0,
+        "php_exit_code": 0,
+        "environment_policy": "OS temp/system paths plus explicit synthetic test values only; no inherited DB or credentials",
+        "dependency_policy": "existing Q vendor junction read-only; runtime project autoload rebound and asserted",
+        "source_sha256_before": {
+          "app/Services/AuthService.php": "9f31204a6d6a787558a910af15123f0671b23f0c8a86722b2da86eca806c0674",
+          "app/Http/Controllers/Api/V1/Auth/WebxrHandoffController.php": "66109bf338b36aaaa91125a5f6dc2a05b56432747ef255cd0c0646ba5e440c41",
+          "routes/api.php": "d2424266ad19b12f64f40df9809f1b4248268f969c76c1033e86fbd056eb72a3",
+          "app/Http/Middleware/EnsureActiveApiAccount.php": "5cb3204e3a27003e10999b05055caaf7d000299bcc6736fd04c68d6412a73c11",
+          "tests/Feature/Security/PhvrBeImp006fSecureAuthTest.php": "83fe16847337469e17ec0d065fed1f3f7257ae97d599b27e6fdb0fd645983dcd",
+          "tests/Feature/Security/PhvrBeImp007fIssuerAndLogoutTest.php": "788860271c09b0a9ace4aee6ceb79259eb4a4beb66ecbfad70cfd035f969d6f9"
+        },
+        "source_sha256_after": {
+          "app/Services/AuthService.php": "9f31204a6d6a787558a910af15123f0671b23f0c8a86722b2da86eca806c0674",
+          "app/Http/Controllers/Api/V1/Auth/WebxrHandoffController.php": "66109bf338b36aaaa91125a5f6dc2a05b56432747ef255cd0c0646ba5e440c41",
+          "routes/api.php": "d2424266ad19b12f64f40df9809f1b4248268f969c76c1033e86fbd056eb72a3",
+          "app/Http/Middleware/EnsureActiveApiAccount.php": "5cb3204e3a27003e10999b05055caaf7d000299bcc6736fd04c68d6412a73c11",
+          "tests/Feature/Security/PhvrBeImp006fSecureAuthTest.php": "83fe16847337469e17ec0d065fed1f3f7257ae97d599b27e6fdb0fd645983dcd",
+          "tests/Feature/Security/PhvrBeImp007fIssuerAndLogoutTest.php": "788860271c09b0a9ace4aee6ceb79259eb4a4beb66ecbfad70cfd035f969d6f9"
+        },
+        "source_stable": true
+      },
+      "junit": {
+        "name": "E:\\Flutter\\pharmvrpro\\.worktrees\\phvr-be-imp-007f-issuers\\phpunit.xml",
+        "tests": "437",
+        "assertions": "4208",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "time": "34.974642"
+      },
+      "log_sha256": "82fe8f594d8ff3798a08e4047cbd36248ba62250bb46df0c600f14b4623c6296"
+    }
+  },
+  "status": "IMPLEMENTED_OFFLINE_READY_FOR_SECURITY_REVIEW",
+  "full_gate": "PASS after explicit PM one-method amendment; original five-failure run retained",
+  "final_counts": {
+    "tests": 437,
+    "assertions": 4208,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "phpunit_deprecations": 44
+  },
+  "combined_security_counts": {
+    "tests": 49,
+    "assertions": 775,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "phpunit_deprecations": 0
+  },
+  "amendment_receipt_sha256": "5e94bafbb9a3978829db4791ba1c44bafc7fb2e5e024ceb1a6553cccefbb2140"
+}

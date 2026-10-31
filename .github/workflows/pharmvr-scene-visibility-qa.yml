@@ -1,0 +1,71 @@
+name: PharmVR - Scene Visibility QA
+
+on:
+  push:
+    branches:
+      - fix/qa-p2-public-scene-visibility-20261031
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-sqlite-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout proposed PR branch without persisted credentials
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Prepare PHP 8.2 with isolated SQLite
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, dom, xml, pdo_sqlite, sqlite3, bcmath, intl, zip, gd
+          coverage: none
+          tools: composer:v2
+
+      - name: Verify preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          php -v | head -n 1
+          php -m | grep -qx 'pdo_sqlite'
+          php -m | grep -qx 'sqlite3'
+          test ! -e .env
+          test ! -e .env.testing
+          test ! -e bootstrap/cache/config.php
+          test -d .git
+
+      - name: Install locked dev dependencies without scripts
+        run: composer install --no-interaction --prefer-dist --no-progress --no-scripts --no-plugins
+
+      - name: Check changed PHP syntax
+        shell: bash
+        run: |
+          php -l app/Http/Controllers/Api/V1/Vr/SceneController.php
+          php -l database/seeders/SceneSeeder.php
+          php -l tests/Feature/Api/V1/Vr/PublicSceneVisibilityTest.php
+
+      - name: Run focused VR regression tests in memory only
+        shell: bash
+        run: |
+          set -euo pipefail
+          env -i \
+            PATH="$PATH" HOME="$HOME" \
+            APP_ENV=testing DB_CONNECTION=sqlite DB_DATABASE=:memory: \
+            CACHE_STORE=array SESSION_DRIVER=array QUEUE_CONNECTION=sync MAIL_MAILER=array \
+            php vendor/bin/phpunit --filter 'PublicSceneVisibilityTest|HygieneGateTest|VrSceneContentTest'
+
+      - name: Run isolated test database guard tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          env -i \
+            PATH="$PATH" HOME="$HOME" \
+            APP_ENV=testing DB_CONNECTION=sqlite DB_DATABASE=:memory: \
+            CACHE_STORE=array SESSION_DRIVER=array QUEUE_CONNECTION=sync MAIL_MAILER=array \
+            php vendor/bin/phpunit tests/Unit/TestDatabaseGuardTest.php

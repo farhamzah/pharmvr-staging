@@ -1,6 +1,9 @@
 name: PharmVR - Scene Visibility QA
 
 on:
+  pull_request:
+    branches:
+      - main
   push:
     branches:
       - fix/qa-p2-public-scene-visibility-20261031
@@ -43,6 +46,16 @@ jobs:
       - name: Install locked dev dependencies without scripts
         run: composer install --no-interaction --prefer-dist --no-progress --no-scripts --no-plugins
 
+      - name: Prepare isolated receipt directories
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${RUNNER_TEMP:?Runner temp directory is required}"
+          receipts="$(mktemp -d "${RUNNER_TEMP%/}/phvr-ci-receipts.XXXXXX")"
+          chmod 700 "$receipts"
+          mkdir "$receipts/focused" "$receipts/full" "$receipts/guard"
+          printf 'PHVR_RECEIPT_ROOT=%s\n' "$receipts" >> "$GITHUB_ENV"
+
       - name: Check changed PHP syntax
         shell: bash
         run: |
@@ -61,6 +74,10 @@ jobs:
             PATH="$PATH" HOME="$HOME" \
             APP_ENV=testing DB_CONNECTION=sqlite DB_DATABASE=:memory: \
             CACHE_STORE=array SESSION_DRIVER=array QUEUE_CONNECTION=sync MAIL_MAILER=array \
+            PHVR_006F_RECEIPTS="$PHVR_RECEIPT_ROOT/focused" \
+            PHVR_R03_002F_RECEIPTS="$PHVR_RECEIPT_ROOT/focused" \
+            PHVR_R03_003F_RECEIPTS="$PHVR_RECEIPT_ROOT/focused" \
+            PHVR_G2_AMENDMENT_RECEIPTS="$PHVR_RECEIPT_ROOT/focused" \
             php vendor/bin/phpunit --filter 'PublicSceneVisibilityTest|HygieneGateTest|VrSceneContentTest'
 
       - name: Run entire PHPUnit suite in disposable SQLite memory
@@ -71,7 +88,11 @@ jobs:
             PATH="$PATH" HOME="$HOME" \
             APP_ENV=testing DB_CONNECTION=sqlite DB_DATABASE=:memory: \
             CACHE_STORE=array SESSION_DRIVER=array QUEUE_CONNECTION=sync MAIL_MAILER=array \
-            php vendor/bin/phpunit
+            PHVR_006F_RECEIPTS="$PHVR_RECEIPT_ROOT/full" \
+            PHVR_R03_002F_RECEIPTS="$PHVR_RECEIPT_ROOT/full" \
+            PHVR_R03_003F_RECEIPTS="$PHVR_RECEIPT_ROOT/full" \
+            PHVR_G2_AMENDMENT_RECEIPTS="$PHVR_RECEIPT_ROOT/full" \
+            php vendor/bin/phpunit --log-junit "$PHVR_RECEIPT_ROOT/full/junit.xml"
 
       - name: Run isolated test database guard tests
         shell: bash
@@ -81,4 +102,8 @@ jobs:
             PATH="$PATH" HOME="$HOME" \
             APP_ENV=testing DB_CONNECTION=sqlite DB_DATABASE=:memory: \
             CACHE_STORE=array SESSION_DRIVER=array QUEUE_CONNECTION=sync MAIL_MAILER=array \
+            PHVR_006F_RECEIPTS="$PHVR_RECEIPT_ROOT/guard" \
+            PHVR_R03_002F_RECEIPTS="$PHVR_RECEIPT_ROOT/guard" \
+            PHVR_R03_003F_RECEIPTS="$PHVR_RECEIPT_ROOT/guard" \
+            PHVR_G2_AMENDMENT_RECEIPTS="$PHVR_RECEIPT_ROOT/guard" \
             php vendor/bin/phpunit tests/Unit/TestDatabaseGuardTest.php

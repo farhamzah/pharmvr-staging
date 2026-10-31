@@ -47,6 +47,7 @@ class SceneController extends Controller
         $user = $this->resolveOptionalUser($request);
         $canonicalSlug = Scene::resolveCanonicalSlug($slug);
         $scene = Scene::where('slug', $canonicalSlug)
+            ->active()
             ->with(['trainingModule:id,title,slug', 'requiredPreviousScene:id,slug,title'])
             ->firstOrFail();
 
@@ -64,7 +65,9 @@ class SceneController extends Controller
      */
     public function steps(Request $request, string $slug)
     {
-        $scene = Scene::where('slug', Scene::resolveCanonicalSlug($slug))->firstOrFail();
+        $scene = Scene::where('slug', Scene::resolveCanonicalSlug($slug))
+            ->active()
+            ->firstOrFail();
 
         $steps = $scene->steps->map(function ($step) {
             return [

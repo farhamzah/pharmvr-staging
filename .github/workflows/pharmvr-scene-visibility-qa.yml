@@ -47,8 +47,11 @@ jobs:
         shell: bash
         run: |
           php -l app/Http/Controllers/Api/V1/Vr/SceneController.php
+          php -l app/Http/Controllers/Api/V1/Vr/VrSceneContentController.php
+          php -l app/Http/Controllers/Api/V1/Vr/VrSceneLayoutController.php
           php -l database/seeders/SceneSeeder.php
           php -l tests/Feature/Api/V1/Vr/PublicSceneVisibilityTest.php
+          php -l tests/Feature/Api/V1/Vr/VrSceneContentTest.php
 
       - name: Run focused VR regression tests in memory only
         shell: bash
@@ -59,6 +62,16 @@ jobs:
             APP_ENV=testing DB_CONNECTION=sqlite DB_DATABASE=:memory: \
             CACHE_STORE=array SESSION_DRIVER=array QUEUE_CONNECTION=sync MAIL_MAILER=array \
             php vendor/bin/phpunit --filter 'PublicSceneVisibilityTest|HygieneGateTest|VrSceneContentTest'
+
+      - name: Run entire PHPUnit suite in disposable SQLite memory
+        shell: bash
+        run: |
+          set -euo pipefail
+          env -i \
+            PATH="$PATH" HOME="$HOME" \
+            APP_ENV=testing DB_CONNECTION=sqlite DB_DATABASE=:memory: \
+            CACHE_STORE=array SESSION_DRIVER=array QUEUE_CONNECTION=sync MAIL_MAILER=array \
+            php vendor/bin/phpunit
 
       - name: Run isolated test database guard tests
         shell: bash

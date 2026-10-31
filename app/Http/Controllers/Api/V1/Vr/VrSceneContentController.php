@@ -14,6 +14,8 @@ class VrSceneContentController extends Controller
     public function index(Request $request, string $sceneSlug): JsonResponse
     {
         $canonicalSlug = Scene::resolveCanonicalSlug($sceneSlug);
+        // Published content is public only while its parent scene is active.
+        Scene::query()->active()->where('slug', $canonicalSlug)->firstOrFail();
         $locale = (string) $request->query('locale', 'id');
         $contentKey = $request->query('content_key');
 

@@ -35,9 +35,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          php -v | head -n 1
-          php -m | grep -qx 'pdo_sqlite'
-          php -m | grep -qx 'sqlite3'
+          # Avoid early-closing pipes under pipefail (intermittent PHP broken-pipe exit).
+          php -r 'echo "PHP ", PHP_VERSION, PHP_EOL; foreach (["pdo_sqlite", "sqlite3"] as $extension) { if (!extension_loaded($extension)) { fwrite(STDERR, "Required SQLite extension missing\n"); exit(1); } }'
           test ! -e .env
           test ! -e .env.testing
           test ! -e bootstrap/cache/config.php

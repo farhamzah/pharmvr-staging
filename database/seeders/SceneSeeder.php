@@ -47,6 +47,11 @@ class SceneSeeder extends Seeder
             $steps = $sceneData['steps'];
             unset($sceneData['steps']);
 
+            // Keep unfinished P2 support rooms hidden until a reviewed publication change.
+            if (in_array($sceneData['slug'], ['ppic', 'purchasing', 'engineering'], true)) {
+                $sceneData['is_active'] = false;
+            }
+
             $scene = Scene::updateOrCreate(
                 ['slug' => $sceneData['slug']],
                 $sceneData

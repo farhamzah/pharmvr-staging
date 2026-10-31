@@ -3,6 +3,8 @@
 namespace Tests\Feature\Api\V1\Vr;
 
 use App\Models\User;
+use App\Models\Scene;
+use App\Models\TrainingModule;
 use App\Models\VrSceneContent;
 use Database\Seeders\VrSceneContentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -29,6 +31,7 @@ class VrSceneContentTest extends TestCase
 
     public function test_api_returns_published_cpob_12_aspects_for_gmp_standard_room(): void
     {
+        $this->createActiveGmpScene();
         $this->seed(VrSceneContentSeeder::class);
 
         $this->getJson('/api/v1/vr/scenes/gmp_standard_room/content?locale=id&content_key=cpob_12_aspects')
@@ -76,6 +79,7 @@ class VrSceneContentTest extends TestCase
 
     public function test_inactive_and_draft_content_are_not_returned_by_default(): void
     {
+        $this->createActiveGmpScene();
         VrSceneContent::create([
             'scene_slug' => 'gmp_standard_room',
             'content_key' => 'cpob_12_aspects',
@@ -178,5 +182,16 @@ class VrSceneContentTest extends TestCase
             ->assertUnprocessable()
             ->assertJsonPath('success', false)
             ->assertJsonPath('message', 'Validation failed.');
+    }
+    private function createActiveGmpScene(): void
+    {
+        $module = TrainingModule::factory()->create();
+
+        Scene::create([
+            'training_module_id' => $module->id,
+            'slug' => 'gmp_standard_room',
+            'title' => 'GMP Standard Room',
+            'is_active' => true,
+        ]);
     }
 }

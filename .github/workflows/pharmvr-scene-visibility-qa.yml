@@ -1,0 +1,108 @@
+name: PharmVR - Scene Visibility QA
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - fix/qa-p2-public-scene-visibility-20261031
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-sqlite-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout proposed PR branch without persisted credentials
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Prepare PHP 8.2 with isolated SQLite
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, dom, xml, pdo_sqlite, sqlite3, bcmath, intl, zip, gd
+          coverage: none
+          tools: composer:v2
+
+      - name: Verify preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Avoid early-closing pipes under pipefail (intermittent PHP broken-pipe exit).
+          php -r 'echo "PHP ", PHP_VERSION, PHP_EOL; foreach (["pdo_sqlite", "sqlite3"] as $extension) { if (!extension_loaded($extension)) { fwrite(STDERR, "Required SQLite extension missing\n"); exit(1); } }'
+          test ! -e .env
+          test ! -e .env.testing
+          test ! -e bootstrap/cache/config.php
+          test -d .git
+
+      - name: Install locked dev dependencies without scripts
+        run: composer install --no-interaction --prefer-dist --no-progress --no-scripts --no-plugins
+
+      - name: Prepare isolated receipt directories
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${RUNNER_TEMP:?Runner temp directory is required}"
+          receipts="$(mktemp -d "${RUNNER_TEMP%/}/phvr-ci-receipts.XXXXXX")"
+          chmod 700 "$receipts"
+          mkdir "$receipts/focused" "$receipts/full" "$receipts/guard"
+          printf 'PHVR_RECEIPT_ROOT=%s\n' "$receipts" >> "$GITHUB_ENV"
+
+      - name: Check changed PHP syntax
+        shell: bash
+        run: |
+          php -l app/Http/Controllers/Api/V1/Vr/SceneController.php
+          php -l app/Http/Controllers/Api/V1/Vr/VrSceneContentController.php
+          php -l app/Http/Controllers/Api/V1/Vr/VrSceneLayoutController.php
+          php -l database/seeders/SceneSeeder.php
+          php -l tests/Feature/Api/V1/Vr/PublicSceneVisibilityTest.php
+          php -l tests/Feature/Api/V1/Vr/VrSceneContentTest.php
+
+      - name: Run focused VR regression tests in memory only
+        shell: bash
+        run: |
+          set -euo pipefail
+          env -i \
+            PATH="$PATH" HOME="$HOME" \
+            APP_ENV=testing DB_CONNECTION=sqlite DB_DATABASE=:memory: \
+            CACHE_STORE=array SESSION_DRIVER=array QUEUE_CONNECTION=sync MAIL_MAILER=array \
+            PHVR_006F_RECEIPTS="$PHVR_RECEIPT_ROOT/focused" \
+            PHVR_R03_002F_RECEIPTS="$PHVR_RECEIPT_ROOT/focused" \
+            PHVR_R03_003F_RECEIPTS="$PHVR_RECEIPT_ROOT/focused" \
+            PHVR_G2_AMENDMENT_RECEIPTS="$PHVR_RECEIPT_ROOT/focused" \
+            php vendor/bin/phpunit --filter 'PublicSceneVisibilityTest|HygieneGateTest|VrSceneContentTest'
+
+      - name: Run entire PHPUnit suite in disposable SQLite memory
+        shell: bash
+        run: |
+          set -euo pipefail
+          env -i \
+            PATH="$PATH" HOME="$HOME" \
+            APP_ENV=testing DB_CONNECTION=sqlite DB_DATABASE=:memory: \
+            CACHE_STORE=array SESSION_DRIVER=array QUEUE_CONNECTION=sync MAIL_MAILER=array \
+            PHVR_006F_RECEIPTS="$PHVR_RECEIPT_ROOT/full" \
+            PHVR_R03_002F_RECEIPTS="$PHVR_RECEIPT_ROOT/full" \
+            PHVR_R03_003F_RECEIPTS="$PHVR_RECEIPT_ROOT/full" \
+            PHVR_G2_AMENDMENT_RECEIPTS="$PHVR_RECEIPT_ROOT/full" \
+            php vendor/bin/phpunit --log-junit "$PHVR_RECEIPT_ROOT/full/junit.xml"
+
+      - name: Run isolated test database guard tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          env -i \
+            PATH="$PATH" HOME="$HOME" \
+            APP_ENV=testing DB_CONNECTION=sqlite DB_DATABASE=:memory: \
+            CACHE_STORE=array SESSION_DRIVER=array QUEUE_CONNECTION=sync MAIL_MAILER=array \
+            PHVR_006F_RECEIPTS="$PHVR_RECEIPT_ROOT/guard" \
+            PHVR_R03_002F_RECEIPTS="$PHVR_RECEIPT_ROOT/guard" \
+            PHVR_R03_003F_RECEIPTS="$PHVR_RECEIPT_ROOT/guard" \
+            PHVR_G2_AMENDMENT_RECEIPTS="$PHVR_RECEIPT_ROOT/guard" \
+            php vendor/bin/phpunit tests/Unit/TestDatabaseGuardTest.php

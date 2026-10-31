@@ -14,6 +14,14 @@ class VrSceneLayoutManagementTest extends TestCase
 
     public function test_public_layout_endpoint_returns_published_layout(): void
     {
+        // Public content/layout requires a real active scene, independently of publication status.
+        \App\Models\Scene::create([
+            'training_module_id' => \App\Models\TrainingModule::factory()->create()->id,
+            'slug' => 'gmp_standard_room',
+            'title' => 'GMP Standard Room',
+            'is_active' => true,
+        ]);
+
         $layout = VrSceneLayout::create($this->layoutPayload([
             'status' => VrSceneLayout::STATUS_PUBLISHED,
             'published_at' => now(),
@@ -30,6 +38,14 @@ class VrSceneLayoutManagementTest extends TestCase
 
     public function test_public_layout_endpoint_does_not_return_draft_only_layout(): void
     {
+        // Public content/layout requires a real active scene, independently of publication status.
+        \App\Models\Scene::create([
+            'training_module_id' => \App\Models\TrainingModule::factory()->create()->id,
+            'slug' => 'gmp_standard_room',
+            'title' => 'GMP Standard Room',
+            'is_active' => true,
+        ]);
+
         VrSceneLayout::create($this->layoutPayload([
             'status' => VrSceneLayout::STATUS_DRAFT,
         ]));
@@ -146,6 +162,14 @@ class VrSceneLayoutManagementTest extends TestCase
 
     public function test_existing_vr_scene_content_cms_endpoint_still_works(): void
     {
+        // Public content/layout requires a real active scene, independently of publication status.
+        \App\Models\Scene::create([
+            'training_module_id' => \App\Models\TrainingModule::factory()->create()->id,
+            'slug' => 'gmp_standard_room',
+            'title' => 'GMP Standard Room',
+            'is_active' => true,
+        ]);
+
         VrSceneContent::create([
             'scene_slug' => 'gmp_standard_room',
             'content_key' => 'cpob_12_aspects',

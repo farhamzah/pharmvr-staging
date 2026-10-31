@@ -306,6 +306,14 @@ class VrSceneLayoutWebAdminTest extends TestCase
 
     public function test_admin_can_publish_layout_and_public_api_returns_it(): void
     {
+        // Public content/layout requires a real active scene, independently of publication status.
+        \App\Models\Scene::create([
+            'training_module_id' => \App\Models\TrainingModule::factory()->create()->id,
+            'slug' => 'gmp_standard_room',
+            'title' => 'GMP Standard Room',
+            'is_active' => true,
+        ]);
+
         $admin = $this->makeAdmin();
         $layout = VrSceneLayout::create($this->modelPayload([
             'status' => VrSceneLayout::STATUS_DRAFT,

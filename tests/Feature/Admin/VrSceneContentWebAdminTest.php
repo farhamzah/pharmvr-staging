@@ -14,6 +14,14 @@ class VrSceneContentWebAdminTest extends TestCase
 
     public function test_super_admin_can_manage_vr_scene_content_from_backend_admin_panel(): void
     {
+        // Public content/layout requires a real active scene, independently of publication status.
+        \App\Models\Scene::create([
+            'training_module_id' => \App\Models\TrainingModule::factory()->create()->id,
+            'slug' => 'gmp_standard_room',
+            'title' => 'GMP Standard Room',
+            'is_active' => true,
+        ]);
+
         $this->seed(VrSceneContentSeeder::class);
 
         $admin = User::factory()->create([

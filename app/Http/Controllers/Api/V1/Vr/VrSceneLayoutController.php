@@ -12,6 +12,8 @@ class VrSceneLayoutController extends Controller
     public function show(string $sceneSlug): JsonResponse
     {
         $canonicalSlug = Scene::resolveCanonicalSlug($sceneSlug);
+        // A published layout must not expose a hidden or deleted scene.
+        Scene::query()->active()->where('slug', $canonicalSlug)->firstOrFail();
         $layout = VrSceneLayout::query()
             ->forScene($canonicalSlug)
             ->published()
